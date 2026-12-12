@@ -98,15 +98,16 @@ fn exception_security_gate_is_tracked_as_release_blocking() {
     assert!(baseline.contains("Dependabot query found no open alerts"));
     assert!(baseline.contains("docs/roadmap/security-advisory-exceptions.json"));
     assert!(checklist.contains(
-        "Dependency registry and audit ignore list contain only the three governed zbus exceptions"
+        "Dependency registry and audit ignore list contain only the four governed exceptions (three zbus and chrono)"
     ));
-    assert!(checklist.contains("Audits are evaluated with those three governed ignores applied"));
+    assert!(checklist.contains("Audits are evaluated with those four governed ignores applied"));
     assert!(checklist.contains("Readiness requires terminal-green checks on the latest PR head"));
     assert!(proof_script.contains("scripts/check-desktop-shell-dependencies.sh"));
     assert!(audit.contains("RUSTSEC-2026-0370"));
     assert!(audit.contains("RUSTSEC-2026-0371"));
     assert!(audit.contains("RUSTSEC-2026-0372"));
-    assert_eq!(audit.matches("RUSTSEC-").count(), 3);
+    assert!(audit.contains("RUSTSEC-2026-0543"));
+    assert_eq!(audit.matches("RUSTSEC-").count(), 4);
     assert!(!audit.contains("RUSTSEC-2024-0411"));
     assert!(!audit.contains("RUSTSEC-2025-0100"));
     let audit_ids = audit_ignore_ids(&audit);
@@ -119,9 +120,10 @@ fn exception_security_gate_is_tracked_as_release_blocking() {
         "RUSTSEC-2026-0370".to_string(),
         "RUSTSEC-2026-0371".to_string(),
         "RUSTSEC-2026-0372".to_string(),
+        "RUSTSEC-2026-0543".to_string(),
     ]);
-    assert_eq!(audit_ids.len(), 3);
-    assert_eq!(registry_ids.len(), 3);
+    assert_eq!(audit_ids.len(), 4);
+    assert_eq!(registry_ids.len(), 4);
     assert_eq!(audit_ids, expected_ids);
     assert_eq!(registry_ids, expected_ids);
 }
